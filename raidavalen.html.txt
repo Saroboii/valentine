@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1.0'>
+<title>Be My Valentine 💖</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Baloo+2:wght@400;700&display=swap');
+body {margin:0;font-family:'Baloo 2', cursive;background:linear-gradient(180deg,#ffd6e8,#fff0f7);display:flex;align-items:center;justify-content:center;height:100vh;text-align:center;overflow:hidden;}
+.screen{display:none;flex-direction:column;align-items:center;justify-content:center;padding:20px;animation:fadeIn .8s ease;}
+.active{display:flex;}
+button{background:#ff8fcf;border:none;border-radius:999px;padding:12px 22px;margin:10px;font-size:18px;cursor:pointer;font-family:'Pacifico', cursive;box-shadow:0 8px 20px rgba(255,143,207,.35);} 
+button:hover{transform:scale(1.08);} 
+h1,h2{font-family:'Pacifico', cursive;color:#ff5fa2;text-shadow:0 2px 0 #fff;} 
+img{max-width:200px;animation:float 3s ease-in-out infinite;filter:drop-shadow(0 0 10px #ff9bd5);} .sparkle{position:absolute;animation:twinkle 2s infinite;} @keyframes twinkle{0%,100%{opacity:0;}50%{opacity:1;}}
+#sad{background:#222;color:white;width:100%;height:100vh;}
+@keyframes pop{0%{transform:scale(.2);opacity:0;}60%{transform:scale(1.2);}100%{transform:scale(1);opacity:1;}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;}
+.heart{position:absolute;bottom:-40px;font-size:24px;animation:rise 6s linear infinite;opacity:.8;}
+@keyframes rise{to{transform:translateY(-110vh);opacity:0}}
+</style>
+</head>
+<body>
+<audio id='bgm' src='https://cdn.pixabay.com/audio/2022/03/15/audio_9f1a3f0c3b.mp3' autoplay loop></audio>
+<div class='hearts' id='hearts'></div>
+<div id='start' class='screen active'>
+<h1>Babuni, will you be my Valentine? 💕</h1>
+<button id='noBtn' onclick="go('yes')">Yes</button>
+<button onclick="go('no')">No</button>
+</div>
+
+<div id='yes' class='screen'>
+<h2>Yay! Choose a gift 💝</h2>
+<div>
+<img src='https://i.pinimg.com/736x/21/3f/43/213f4327ae02dce323e1905065f834f3.jpg'>
+<br><button onclick="gift('flower')">Flowers</button>
+</div>
+<div>
+<img src='https://preview.redd.it/hk-chocolate-v0-69zvg2geomfd1.jpeg?auto=webp&s=7fc6e00001aa1467793a32a74f1e369414351876'>
+<br><button onclick="gift('choco')">Chocolates</button>
+</div>
+</div>
+
+<div id='flower' class='screen'>
+<img src='https://img.freepik.com/premium-photo/cute-cartoon-couple-holding-hands-surrounded-by-hearts_885831-83589.jpg' alt='couple'>
+<h2>🌸 For You 🌸</h2>
+<img src='https://i.pinimg.com/736x/21/3f/43/213f4327ae02dce323e1905065f834f3.jpg' style='animation:pop 2s;'>
+<p>Babuni, I love you more than words can say. You make my world brighter every day 💖</p>
+<button onclick="restart()">Restart</button>
+</div>
+
+<div id='choco' class='screen'>
+<img src='https://img.freepik.com/premium-photo/cute-cartoon-couple-holding-hands-surrounded-by-hearts_885831-83589.jpg' alt='couple'>
+<h2>🍫 For You 🍫</h2>
+<img src='https://preview.redd.it/hk-chocolate-v0-69zvg2geomfd1.jpeg?auto=webp&s=7fc6e00001aa1467793a32a74f1e369414351876' style='animation:pop 2s;'>
+<p>Babuni, you mean everything to me and I want to spend my life making you smile 💕</p>
+<button onclick="restart()">Restart</button>
+</div>
+
+<div id='no' class='screen' style='background:#333;color:white;'>
+<h1>😢 I'm sad...</h1>
+<p>It hurts but I still care 💔</p>
+<button onclick="restart()">Restart</button>
+</div>
+
+<script>
+function go(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function gift(type){ go(type); }
+function restart(){ go('start'); }
+
+document.addEventListener('DOMContentLoaded', () => {
+  const noBtn = document.getElementById('noBtn');
+  let x = 0;
+
+  noBtn.addEventListener('mouseover', () => {
+    x = (x + 120) % 240 - 120;
+    noBtn.style.transform = `translateX(${x}px)`;
+  });
+
+  const hearts = document.getElementById('hearts');
+  for(let i=0;i<20;i++){
+    let h=document.createElement('div');
+    h.className='heart';
+    h.textContent='💖';
+    h.style.left=Math.random()*100+'%';
+    h.style.animationDuration=4+Math.random()*4+'s';
+    hearts.appendChild(h);
+  }
+});
+</script>
+</body>
+</html>
